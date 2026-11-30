@@ -1,12 +1,12 @@
 # AI Development Workflows
 
-Autonomous tasks must use the workflow that matches the GitHub Issue.
+Use the workflow that matches the user request or GitHub Issue.
 
-## Runtime skill dependencies
+## Skill dependencies
 
 This repository declares the Agent Skills needed to work on Agent Skill creation in `.agents/required-skills.json`.
 
-The platform resolves and provisions those skills before the first agent run. Do not commit runtime-provisioned `.agents/skills/` or `.agents/skill-provenance.json` files.
+Use the available skills through the chosen agent's existing skill-loading mechanism. No OpenHands service, marketplace API or automatic provisioning is required. The tracked `.agents/skills/` dependencies and `skills-lock.json` retain their upstream provenance; do not commit generated runtime provenance or unrelated installed skills. For the maintained Skill Reviewer, use `skills/skill-reviewer/SKILL.md`.
 
 ## New Agent Skill workflow
 
@@ -45,6 +45,17 @@ Issue -> Skill Creator -> Skill Reviewer -> Pull Request -> Human review
 Repair flow:
 
 Skill Reviewer FAIL -> Skill Creator -> Skill Reviewer
+
+## Existing Agent Skill maintenance
+
+For updates to existing skills, skill distribution metadata or workflow instructions:
+
+1. Read the affected skills and preserve useful behavior, licensing and source attribution.
+2. Make the smallest change that satisfies the request; keep marketplace entries consistent.
+3. Review the final skill behavior with `skills/skill-reviewer/SKILL.md`, run applicable skill validation and `python scripts/validate_skill_marketplace.py`, and resolve blocking findings.
+4. Review the diff, commit on a task branch and create or update a PR for human approval. Never merge automatically.
+
+The reusable product-development workflow is documented in [README.md](README.md#iterative-development-workflow); this repository remains limited to skill-related work.
 
 ## DENY non-Agent-Skill work
 

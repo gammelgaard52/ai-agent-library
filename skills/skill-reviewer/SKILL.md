@@ -1,6 +1,7 @@
 ---
 name: skill-reviewer
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 description: Review Agent Skill-related work from the demonstrated personal review perspective, especially newly created Skills before human approval. Do not use for application code, architecture, infrastructure, PRs, Issues, general development review, or skill implementation.
 ---
 
@@ -47,7 +48,7 @@ Secondary guidance used:
 - Agent Skill conventions: a Skill should be a focused `SKILL.md` with clear frontmatter, concise instructions and optional supporting resources only when they are necessary.
 - Skill design should prefer concise, reusable procedural knowledge over generic explanation, and should avoid unnecessary auxiliary files.
 - The development workflow separates architecture, implementation, review and testing responsibilities; review agents should not implement fixes.
-- In this repository, newly published Skills must also be registered in `.plugin/marketplace.json` so the marketplace can expose them to OpenHands.
+- In this repository, newly published Skills must also be registered in `.plugin/marketplace.json` so compatible skill consumers can discover them.
 
 ## Review stance
 
